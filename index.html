@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0b1220">
+<meta name="description" content="متجر جزائري احترافي - الدفع عند الاستلام والتوصيل إلى 58 ولاية">
+<title>LUMORA | متجر جزائري</title>
+<style>
+:root{
+  --bg:#f6f8fb;--card:#fff;--text:#101828;--muted:#667085;--primary:#0b1220;
+  --accent:#e85d04;--accent2:#ff7a18;--line:#e6eaf0;--success:#12b76a;
+  --shadow:0 14px 40px rgba(16,24,40,.08);--radius:20px
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,"Noto Sans Arabic",sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+button,input,select{font:inherit}
+button{cursor:pointer;border:0}
+a{text-decoration:none;color:inherit}
+.container{width:min(1180px,92%);margin:auto}
+.topbar{background:#0b1220;color:#fff;font-size:13px;padding:9px 0}
+.topbar .container{display:flex;justify-content:space-between;gap:15px}
+header{background:#fff;position:sticky;top:0;z-index:30;border-bottom:1px solid var(--line)}
+.nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.logo{font-size:28px;font-weight:900;letter-spacing:-1px}.logo span{color:var(--accent)}
+.navlinks{display:flex;gap:24px;font-weight:700}.navlinks a:hover{color:var(--accent)}
+.actions{display:flex;gap:9px;align-items:center}
+.iconbtn{width:44px;height:44px;border-radius:14px;background:#f3f5f8;position:relative}
+.badge{position:absolute;top:-4px;left:-4px;background:var(--accent);color:#fff;border-radius:20px;min-width:19px;height:19px;font-size:11px;display:grid;place-items:center}
+.hero{padding:26px 0}
+.slider{position:relative;overflow:hidden;border-radius:28px;background:linear-gradient(135deg,#0b1220,#1d2939);color:#fff;min-height:430px;box-shadow:var(--shadow)}
+.slide{display:none;min-height:430px;padding:55px 7%;align-items:center;position:relative}
+.slide.active{display:flex;animation:fade .55s ease}
+@keyframes fade{from{opacity:.2;transform:scale(.985)}to{opacity:1;transform:none}}
+.slidecopy{max-width:560px;z-index:2}.eyebrow{display:inline-flex;background:rgba(255,255,255,.12);padding:7px 13px;border-radius:30px;margin-bottom:16px;font-size:14px}
+.slide h1{font-size:clamp(32px,5vw,58px);line-height:1.1;margin-bottom:18px}.slide p{font-size:18px;color:#d0d5dd;margin-bottom:24px}
+.price{font-size:27px;font-weight:900;margin:15px 0}.old{text-decoration:line-through;color:#98a2b3;font-size:16px;margin-right:10px}
+.cta{background:var(--accent);color:#fff;padding:14px 24px;border-radius:14px;font-weight:900;box-shadow:0 10px 25px rgba(232,93,4,.28)}
+.cta:hover{background:var(--accent2);transform:translateY(-1px)}
+.visual{position:absolute;left:5%;width:40%;height:80%;display:grid;place-items:center;opacity:.98}
+.visual .orb{width:300px;height:300px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#ffd7b5 16%,#e85d04 45%,#6d1d00 75%,transparent 76%);filter:drop-shadow(0 25px 40px rgba(0,0,0,.3))}
+.visual .emoji{position:absolute;font-size:120px;filter:drop-shadow(0 20px 25px rgba(0,0,0,.35))}
+.slider-btn{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.13);color:#fff;font-size:24px;z-index:4}
+.prev{right:18px}.next{left:18px}.dots{position:absolute;bottom:20px;right:50%;transform:translateX(50%);display:flex;gap:7px;z-index:4}.dot{width:8px;height:8px;border-radius:50%;background:#98a2b3}.dot.active{width:24px;border-radius:10px;background:#fff}
+.features{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:22px 0 40px}.feature{background:#fff;border:1px solid var(--line);padding:20px;border-radius:18px;display:flex;gap:12px;align-items:center}.feature b{display:block}.feature small{color:var(--muted)}
+.sectionhead{display:flex;justify-content:space-between;align-items:end;margin:35px 0 18px}.sectionhead h2{font-size:28px}.sectionhead p{color:var(--muted)}
+.searchbar{display:flex;gap:10px;margin:15px 0}.searchbar input{flex:1;border:1px solid var(--line);background:#fff;border-radius:14px;padding:13px 16px;outline:none}.filter{border:1px solid var(--line);background:#fff;border-radius:14px;padding:0 14px}
+.products{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}.product{background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;position:relative;transition:.2s;box-shadow:0 5px 18px rgba(16,24,40,.04)}.product:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.pimg{height:220px;background:#eef1f5;display:grid;place-items:center;position:relative;overflow:hidden}.pimg img{width:100%;height:100%;object-fit:cover}.tag{position:absolute;top:12px;right:12px;background:#fff;padding:5px 9px;border-radius:9px;font-size:12px;font-weight:800}.product-body{padding:16px}.product h3{font-size:17px;margin-bottom:6px}.stars{color:#f79009;font-size:13px}.pprice{font-weight:900;font-size:20px;margin:9px 0}.pold{font-size:13px;text-decoration:line-through;color:#98a2b3;margin-right:7px}.add{width:100%;background:var(--primary);color:#fff;padding:12px;border-radius:12px;font-weight:800}.add:hover{background:var(--accent)}
+.empty{grid-column:1/-1;text-align:center;padding:50px;color:var(--muted)}
+footer{margin-top:60px;background:#0b1220;color:#fff;padding:42px 0}.footergrid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:30px}.footergrid p,.footergrid a{color:#98a2b3}.footergrid a{display:block;margin:7px 0}.copy{border-top:1px solid #253044;margin-top:30px;padding-top:20px;color:#98a2b3}
+.overlay{position:fixed;inset:0;background:rgba(2,6,23,.55);z-index:50;display:none}.overlay.show{display:block}
+.drawer{position:fixed;top:0;right:0;height:100%;width:min(440px,94%);background:#fff;z-index:60;transform:translateX(100%);transition:.3s;padding:22px;overflow:auto}.drawer.open{transform:none}.drawerhead{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:15px}.close{background:#f2f4f7;width:40px;height:40px;border-radius:12px}
+.cartitem{display:grid;grid-template-columns:70px 1fr auto;gap:10px;padding:14px 0;border-bottom:1px solid var(--line);align-items:center}.cartitem img{width:70px;height:70px;object-fit:cover;border-radius:12px}.qty{display:flex;align-items:center;gap:8px;margin-top:6px}.qty button{width:28px;height:28px;border-radius:8px;background:#f2f4f7}.remove{color:#d92d20;background:none;font-size:12px}
+.carttotal{padding:18px 0;font-size:20px;font-weight:900;display:flex;justify-content:space-between}.checkout{width:100%;background:var(--accent);color:#fff;padding:14px;border-radius:13px;font-weight:900}
+.modal{position:fixed;inset:0;z-index:70;display:none;place-items:center;padding:15px}.modal.show{display:grid}.modalbox{background:#fff;width:min(620px,100%);max-height:92vh;overflow:auto;border-radius:24px;padding:24px;box-shadow:0 25px 80px rgba(0,0,0,.25)}.modalhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{display:flex;flex-direction:column;gap:6px}.field.full{grid-column:1/-1}.field input,.field select,.field textarea{border:1px solid var(--line);border-radius:12px;padding:12px;outline:none;background:#fff}.field textarea{min-height:80px;resize:vertical}.cod{background:#ecfdf3;border:1px solid #abefc6;color:#067647;padding:12px;border-radius:12px;margin:12px 0;font-weight:700}
+.toast{position:fixed;bottom:20px;right:20px;background:#101828;color:#fff;padding:13px 17px;border-radius:13px;z-index:100;transform:translateY(100px);opacity:0;transition:.3s}.toast.show{transform:none;opacity:1}
+@media(max-width:900px){.products{grid-template-columns:repeat(2,1fr)}.features{grid-template-columns:repeat(2,1fr)}.navlinks{display:none}.visual{opacity:.35;width:65%}.slide{padding:40px 8%}.footergrid{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.topbar .container{justify-content:center;text-align:center}.topbar .container span:last-child{display:none}.nav{height:66px}.logo{font-size:24px}.hero{padding:14px 0}.slider,.slide{min-height:490px}.slide h1{font-size:35px}.slide p{font-size:15px}.visual{left:0;width:100%;top:35%;height:55%;opacity:.22}.visual .orb{width:230px;height:230px}.visual .emoji{font-size:90px}.features{grid-template-columns:1fr 1fr}.feature{padding:14px;font-size:13px}.products{grid-template-columns:1fr 1fr;gap:10px}.pimg{height:165px}.product-body{padding:11px}.product h3{font-size:14px}.pprice{font-size:17px}.formgrid{grid-template-columns:1fr}.field.full{grid-column:auto}.footergrid{grid-template-columns:1fr}.searchbar{flex-direction:column}.filter{height:45px}}
+</style>
+</head>
+<body>
+<div class="topbar"><div class="container"><span>🚚 توصيل سريع إلى 58 ولاية</span><span>💳 الدفع عند الاستلام • 🔒 طلب آمن</span></div></div>
+
+<header><div class="container nav">
+  <a class="logo" href="#">LUM<span>ORA</span></a>
+  <nav class="navlinks"><a href="#home">الرئيسية</a><a href="#products">المنتجات</a><a href="#offers">العروض</a><a href="#why">لماذا نحن؟</a></nav>
+  <div class="actions"><button class="iconbtn" onclick="focusSearch()" aria-label="بحث">⌕</button><button class="iconbtn" onclick="openCart()" aria-label="السلة">🛒<span class="badge" id="cartCount">0</span></button></div>
+</div></header>
+
+<main class="container" id="home">
+<section class="hero">
+<div class="slider" id="slider">
+  <div class="slide active"><div class="slidecopy"><span class="eyebrow">🔥 عرض الأسبوع</span><h1>منتجات مختارة بأسعار ما تتفوتش</h1><p>اكتشف عروض LUMORA الجديدة مع الدفع عند الاستلام والتوصيل إلى جميع ولايات الجزائر.</p><div class="price">2,990 دج <span class="old">3,990 دج</span></div><button class="cta" onclick="document.querySelector('#products').scrollIntoView({behavior:'smooth'})">اكتشف العروض ←</button></div><div class="visual"><div class="orb"></div><div class="emoji">📦</div></div></div>
+  <div class="slide"><div class="slidecopy"><span class="eyebrow">🚚 خدمة التوصيل</span><h1>اطلب من دارك… وخليه يوصلك</h1><p>أدخل معلوماتك مرة واحدة، واختر الولاية والبلدية. الدفع عند الاستلام.</p><button class="cta" onclick="openCheckout()">اطلب الآن ←</button></div><div class="visual"><div class="orb"></div><div class="emoji">🚚</div></div></div>
+  <div class="slide"><div class="slidecopy"><span class="eyebrow">💥 تخفيضات محدودة</span><h1>خصومات حقيقية على منتجات الأسبوع</h1><p>الكمية محدودة. أضف منتجاتك للسلة وأرسل الطلب في أقل من دقيقة.</p><button class="cta" onclick="document.querySelector('#products').scrollIntoView({behavior:'smooth'})">شاهد المنتجات ←</button></div><div class="visual"><div class="orb"></div><div class="emoji">🏷️</div></div></div>
+  <button class="slider-btn prev" onclick="moveSlide(-1)">›</button><button class="slider-btn next" onclick="moveSlide(1)">‹</button>
+  <div class="dots"><span class="dot active" onclick="goSlide(0)"></span><span class="dot" onclick="goSlide(1)"></span><span class="dot" onclick="goSlide(2)"></span></div>
+</div>
+</section>
+
+<section class="features" id="why">
+ <div class="feature"><span>🚚</span><div><b>58 ولاية</b><small>توصيل للباب</small></div></div>
+ <div class="feature"><span>💵</span><div><b>الدفع عند الاستلام</b><small>ادفع بعد وصول الطلب</small></div></div>
+ <div class="feature"><span>🛡️</span><div><b>طلب آمن</b><small>بياناتك محمية</small></div></div>
+ <div class="feature"><span>⚡</span><div><b>طلب سريع</b><small>أقل من دقيقة</small></div></div>
+</section>
+
+<section id="products">
+<div class="sectionhead"><div><h2>المنتجات الأكثر طلباً</h2><p>اختيارات عملية بأسعار مناسبة</p></div></div>
+<div class="searchbar"><input id="search" oninput="renderProducts()" placeholder="🔎 ابحث عن منتج..."><select id="filter" class="filter" onchange="renderProducts()"><option value="all">كل المنتجات</option><option value="home">المنزل</option><option value="tech">إلكترونيات</option><option value="beauty">عناية</option></select></div>
+<div class="products" id="productGrid"></div>
+</section>
+</main>
+
+<footer><div class="container footergrid">
+<div><div class="logo">LUM<span>ORA</span></div><p style="margin-top:10px">متجر جزائري عصري، هدفنا نوفر منتجات مفيدة وتجربة طلب سهلة وآمنة.</p></div>
+<div><h3>روابط</h3><a href="#home">الرئيسية</a><a href="#products">المنتجات</a><a href="#why">لماذا نحن؟</a></div>
+<div><h3>خدمات</h3><a href="#">الدفع عند الاستلام</a><a href="#">التوصيل 58 ولاية</a><a href="#">تتبع الطلب</a></div>
+<div><h3>تواصل</h3><p>📞 05 XX XX XX XX</p><p>📧 contact@lumora.dz</p></div>
+</div><div class="container copy">© 2026 LUMORA — جميع الحقوق محفوظة</div></footer>
+
+<div class="overlay" id="overlay" onclick="closeAll()"></div>
+<aside class="drawer" id="drawer"><div class="drawerhead"><h2>سلة المشتريات</h2><button class="close" onclick="closeCart()">✕</button></div><div id="cartItems"></div><div class="carttotal"><span>المجموع</span><span id="cartTotal">0 دج</span></div><button class="checkout" onclick="openCheckout()">إتمام الطلب — الدفع عند الاستلام</button></aside>
+
+<div class="modal" id="modal"><div class="modalbox"><div class="modalhead"><div><h2>تأكيد الطلب</h2><p style="color:#667085">الدفع عند الاستلام • التوصيل إلى ولايتك</p></div><button class="close" onclick="closeCheckout()">✕</button></div>
+<form id="orderForm" onsubmit="submitOrder(event)">
+<div class="cod">💵 لا تحتاج بطاقة بنكية — تدفع نقداً عند استلام طلبك.</div>
+<div class="formgrid">
+<div class="field"><label>الاسم واللقب *</label><input required id="name" placeholder="مثال: محمد بن علي"></div>
+<div class="field"><label>رقم الهاتف *</label><input required id="phone" inputmode="tel" placeholder="05 / 06 / 07 XX XX XX XX"></div>
+<div class="field"><label>الولاية *</label><select required id="wilaya"><option value="">اختر الولاية</option></select></div>
+<div class="field"><label>البلدية *</label><input required id="commune" placeholder="اسم البلدية"></div>
+<div class="field full"><label>العنوان *</label><input required id="address" placeholder="الحي، الشارع، رقم المنزل..."></div>
+<div class="field full"><label>ملاحظة (اختياري)</label><textarea id="note" placeholder="وقت مناسب للاتصال أو ملاحظة للمندوب"></textarea></div>
+</div>
+<div style="display:flex;justify-content:space-between;font-weight:900;padding:16px 0"><span>المبلغ الإجمالي</span><span id="formTotal">0 دج</span></div>
+<button class="checkout" type="submit">✅ تأكيد الطلب</button>
+</form>
+<div id="success" style="display:none;text-align:center;padding:25px"><div style="font-size:55px">🎉</div><h2>تم تسجيل طلبك!</h2><p style="color:#667085;margin:10px 0">سنتواصل معك هاتفياً لتأكيد الطلب.</p><button class="checkout" onclick="closeCheckout()">العودة للمتجر</button></div>
+</div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+const products=[
+{id:1,name:"مصباح LED عملي للمنزل",cat:"home",price:2990,old:3990,img:"https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&fit=crop&w=800&q=85",tag:"الأكثر مبيعاً"},
+{id:2,name:"سماعات لاسلكية Premium",cat:"tech",price:3490,old:4990,img:"https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=800&q=85",tag:"خصم 30%"},
+{id:3,name:"ساعة أنيقة متعددة الوظائف",cat:"tech",price:4990,old:6990,img:"https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=800&q=85",tag:"جديد"},
+{id:4,name:"منظم متعدد الاستخدامات",cat:"home",price:1990,old:2790,img:"https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=800&q=85",tag:"عرض"},
+{id:5,name:"عطر أنيق للاستخدام اليومي",cat:"beauty",price:3990,old:5490,img:"https://images.unsplash.com/photo-1541643600914-78b084683601?auto=format&fit=crop&w=800&q=85",tag:"مميز"},
+{id:6,name:"حامل هاتف مكتبي قابل للطي",cat:"tech",price:1590,old:2290,img:"https://images.unsplash.com/photo-1586953208448-b95a79798f07?auto=format&fit=crop&w=800&q=85",tag:"اقتصادي"}
+];
+let cart=JSON.parse(localStorage.getItem("lumora_cart")||"[]");
+const fmt=n=>new Intl.NumberFormat("fr-DZ").format(n)+" دج";
+function renderProducts(){
+ const q=document.getElementById("search").value.trim().toLowerCase(), f=document.getElementById("filter").value;
+ const list=products.filter(p=>(f==="all"||p.cat===f)&&p.name.toLowerCase().includes(q));
+ document.getElementById("productGrid").innerHTML=list.length?list.map(p=>`
+ <article class="product"><div class="pimg"><img src="${p.img}" alt="${p.name}" loading="lazy"><span class="tag">${p.tag}</span></div>
+ <div class="product-body"><div class="stars">★★★★★ <span style="color:#98a2b3">(4.8)</span></div><h3>${p.name}</h3>
+ <div class="pprice">${fmt(p.price)} <span class="pold">${fmt(p.old)}</span></div><button class="add" onclick="addToCart(${p.id})">🛒 أضف للسلة</button></div></article>`).join(""):`<div class="empty">ما لقيناش منتجات بهذا البحث.</div>`;
+}
+function save(){localStorage.setItem("lumora_cart",JSON.stringify(cart));updateCart()}
+function addToCart(id){const x=cart.find(i=>i.id===id);x?x.qty++:cart.push({id,qty:1});save();toast("تمت إضافة المنتج للسلة 🛒");}
+function updateCart(){
+ document.getElementById("cartCount").textContent=cart.reduce((s,i)=>s+i.qty,0);
+ document.getElementById("cartTotal").textContent=fmt(cart.reduce((s,i)=>s+products.find(p=>p.id===i.id).price*i.qty,0));
+ document.getElementById("formTotal").textContent=fmt(cart.reduce((s,i)=>s+products.find(p=>p.id===i.id).price*i.qty,0));
+ document.getElementById("cartItems").innerHTML=cart.length?cart.map(i=>{let p=products.find(x=>x.id===i.id);return `<div class="cartitem"><img src="${p.img}" alt=""><div><b>${p.name}</b><div>${fmt(p.price)}</div><div class="qty"><button onclick="changeQty(${p.id},-1)">−</button><b>${i.qty}</b><button onclick="changeQty(${p.id},1)">+</button></div></div><button class="remove" onclick="removeItem(${p.id})">حذف</button></div>`}).join(""):`<div class="empty">السلة فارغة 🛒<br>أضف منتجاً للبدء.</div>`;
+}
+function changeQty(id,n){let x=cart.find(i=>i.id===id);if(!x)return;x.qty+=n;if(x.qty<=0)cart=cart.filter(i=>i.id!==id);save()}
+function removeItem(id){cart=cart.filter(i=>i.id!==id);save()}
+function openCart(){document.getElementById("drawer").classList.add("open");document.getElementById("overlay").classList.add("show");updateCart()}
+function closeCart(){document.getElementById("drawer").classList.remove("open");document.getElementById("overlay").classList.remove("show")}
+function closeAll(){closeCart();closeCheckout()}
+function openCheckout(){if(!cart.length){toast("أضف منتجاً إلى السلة أولاً 🛒");return}closeCart();document.getElementById("modal").classList.add("show");document.getElementById("overlay").classList.add("show");document.getElementById("orderForm").style.display="block";document.getElementById("success").style.display="none";updateCart()}
+function closeCheckout(){document.getElementById("modal").classList.remove("show");document.getElementById("overlay").classList.remove("show")}
+function submitOrder(e){e.preventDefault();const order={name:document.getElementById("name").value,phone:document.getElementById("phone").value,wilaya:document.getElementById("wilaya").value,commune:document.getElementById("commune").value,address:document.getElementById("address").value,note:document.getElementById("note").value,items:cart,total:cart.reduce((s,i)=>s+products.find(p=>p.id===i.id).price*i.qty,0),date:new Date().toISOString()};console.log("ORDER",order);localStorage.setItem("lumora_last_order",JSON.stringify(order));cart=[];save();document.getElementById("orderForm").style.display="none";document.getElementById("success").style.display="block"}
+function toast(t){const el=document.getElementById("toast");el.textContent=t;el.classList.add("show");setTimeout(()=>el.classList.remove("show"),2200)}
+function focusSearch(){document.getElementById("search").focus();document.getElementById("products").scrollIntoView({behavior:"smooth"})}
+const wilayas=["أدرار","الشلف","الأغواط","أم البواقي","باتنة","بجاية","بسكرة","بشار","البليدة","البويرة","تمنراست","تبسة","تلمسان","تيارت","تيزي وزو","الجزائر","الجلفة","جيجل","سطيف","سعيدة","سكيكدة","سيدي بلعباس","عنابة","قالمة","قسنطينة","المدية","مستغانم","المسيلة","معسكر","ورقلة","وهران","البيض","إليزي","برج بوعريريج","بومرداس","الطارف","تندوف","تيسمسيلت","الوادي","خنشلة","سوق أهراس","تيبازة","ميلة","عين الدفلى","النعامة","عين تموشنت","غليزان","تيميمون","برج باجي مختار","أولاد جلال","بني عباس","عين صالح","عين قزام","تقرت","جانت","المغير","المنيعة"];
+document.getElementById("wilaya").innerHTML+=wilayas.map(w=>`<option>${w}</option>`).join("");
+let slide=0,timer;
+function goSlide(n){slide=(n+3)%3;document.querySelectorAll(".slide").forEach((x,i)=>x.classList.toggle("active",i===slide));document.querySelectorAll(".dot").forEach((x,i)=>x.classList.toggle("active",i===slide))}
+function moveSlide(n){goSlide(slide+n);restartSlider()}
+function restartSlider(){clearInterval(timer);timer=setInterval(()=>moveSlide(1),5000)}
+document.getElementById("slider").addEventListener("mouseenter",()=>clearInterval(timer));document.getElementById("slider").addEventListener("mouseleave",restartSlider);
+renderProducts();updateCart();restartSlider();
+</script>
+</body>
+</html>
