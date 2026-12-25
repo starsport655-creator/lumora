@@ -123,6 +123,31 @@ footer{margin-top:60px;background:#0b1220;color:#fff;padding:42px 0}.footergrid{
 <div class="toast" id="toast"></div>
 
 <script>
+  <script>
+async function submitOrder(e){
+  e.preventDefault();
+  const form = document.getElementById("orderForm");
+  const btn = form.querySelector("[type=submit]");
+  const data = new URLSearchParams();
+  ["name","phone","wilaya","commune","address","note"].forEach(id =>
+    data.append(id, document.getElementById(id).value.trim()));
+  const list = cart.map(i => ({...products.find(p => p.id === i.id), qty: i.qty}));
+  data.append("items", list.map(p => `${p.name} × ${p.qty}`).join(" | "));
+  data.append("total", list.reduce((s,p) => s + p.price * p.qty, 0));
+  btn.disabled = true;
+  try {
+    const res = await fetch("https://script.google.com/macros/s/AKfycbw0dYXdquDBLHuCPH5FQN3sCyNyDXgQWj6cu8RyzrMEj_q84rdVVQ5_qBGSuKoXbyVQ/exec", {method: "POST", body: data});
+    if (!(await res.json()).ok) throw new Error();
+    cart = []; save(); form.reset();
+    form.style.display = "none";
+    document.getElementById("success").style.display = "block";
+  } catch (err) {
+    toast("تعذر إرسال الطلب، حاول مرة أخرى");
+  } finally {
+    btn.disabled = false;
+  }
+}
+</script>
 const products=[
 {id:1,name:"مصباح LED عملي للمنزل",cat:"home",price:2990,old:3990,img:"https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&fit=crop&w=800&q=85",tag:"الأكثر مبيعاً"},
 {id:2,name:"سماعات لاسلكية Premium",cat:"tech",price:3490,old:4990,img:"https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=800&q=85",tag:"خصم 30%"},
